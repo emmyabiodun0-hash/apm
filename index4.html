@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aptech Osogbo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #F2A500;
+      --text: #ffffff;
+      --muted: #d4d4d4;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #000;
+      color: white;
+      line-height: 1.6;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background-color: #000000;
+      height: 80px;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links > li {
+      position: relative;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      white-space: nowrap;
+      padding: 10px 20px;
+      display: block;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ff8c00;
+      background-color: rgba(255, 140, 0, 0.12);
+      border-radius: 6px;
+    }
+
+    .dropdown-toggle::after {
+      content: " ▼";
+      font-size: 10px;
+      margin-left: 6px;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-links > li:hover .dropdown-toggle::after {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #111111;
+      min-width: 220px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: all 0.28s ease;
+      padding: 8px 0;
+      z-index: 999;
+    }
+
+    .nav-links > li:hover .dropdown-content {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-content a {
+      padding: 14px 20px;
+      font-size: 15px;
+      border-radius: 0;
+      transition: all 0.25s ease;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #ff8c00;
+      color: white;
+      padding-left: 28px;
+    }
+
+    .enroll-btn {
+      background-color: #F2A500;
+      color: rgb(44, 44, 44);
+      padding: 12px 30px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 10px rgba(255, 140, 0, 0.25);
+    }
+
+    .enroll-btn:hover {
+      background-color: #e07a00;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(255, 140, 0, 0.4);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 32px;
+      color: white;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #000000;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        padding: 30px 20px 20px;
+        transform: translateY(-10px);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.35s ease;
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .nav-links a {
+        font-size: 18px;
+        padding: 16px 24px;
+        width: 100%;
+        text-align: center;
+      }
+
+      .enroll-btn {
+        margin: 20px auto 0;
+        padding: 14px 48px;
+        font-size: 17px;
+      }
+
+      .logo {
+        margin: 0 auto;
+        position: absolute;
+        left: 20%;
+        transform: translateX(-50%);
+      }
+
+      .menu-toggle { margin-left: auto; }
+    }
+
+    /* HERO SECTION */
+    .hero {
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #35290E;
+      color: #F2A500;
+      font-weight: 700;
+      padding: 0.65rem 1.5rem;
+      border-radius: 999px;
+      font-size: clamp(0.95rem, 2.6vw, 1.15rem);
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 15px rgba(230, 126, 34, 0.5), inset 0 1px 3px rgba(255, 255, 255, 0.25);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: 1px solid rgba(243, 156, 18, 0.4);
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 7.5vw, 4.2rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 1.2rem;
+      line-height: 1.15;
+    }
+
+    .description {
+      font-size: clamp(1.1rem, 3.2vw, 1.35rem);
+      max-width: 720px;
+      margin: 0 auto 3rem;
+      color: #d4d4d4;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: #F2A500;
+      color: rgb(44, 44, 44);
+      font-size: clamp(1.05rem, 3.2vw, 1.25rem);
+      font-weight: 700;
+      padding: 0.95rem 2.6rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.3);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(249, 115, 22, 0.45);
+      background: linear-gradient(90deg, #fb923c, #f97316);
+    }
+
+    .hero-img {
+      display: block;
+      width: 60%;
+      margin: 5% auto 0;
+    }
+
+    /* CAREER PROGRAMMES */
+    .programmes-section {
+      padding: 70px 5% 80px;
+      background: #0a0a0a;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .programme-card {
+      background: #1a1a1a;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .programme-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .programme-card:hover .card-image img {
+      transform: scale(1.06);
+    }
+
+    .card-body {
+      padding: 20px 20px 22px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.35;
+      flex: 1;
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #2a2a2a;
+      border: 2px solid #3a3a3a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    /* WHY APTECH CAROUSEL */
+    .why-aptech {
+      background: #060606;
+      border-top: 1px solid #1e1e1e;
+      border-bottom: 1px solid #1e1e1e;
+      padding: 90px 40px 80px;
+      overflow: hidden;
+    }
+
+    .why-aptech-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .why-aptech-header {
+      margin-bottom: 56px;
+    }
+
+    .why-aptech-header h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(36px, 5vw, 56px);
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+      color: var(--text);
+    }
+
+    .why-carousel-wrap {
+      position: relative;
+    }
+
+    .why-carousel-track-outer {
+      overflow: hidden;
+    }
+
+    .why-carousel-track {
+      display: flex;
+      gap: 24px;
+      transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    .why-card {
+      flex: 0 0 calc((100% - 48px) / 3);
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 16px;
+      padding: 36px 28px 32px;
+      transition: all 0.3s;
+    }
+
+    .why-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.55);
+      border-color: rgba(245,168,0,0.25);
+    }
+
+    .why-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #1e1e1e;
+      border: 1px solid #2e2e2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 22px;
+    }
+
+    .why-card h3 {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .why-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .why-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 40px;
+    }
+
+    .why-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #333;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .why-dot.active {
+      background: var(--gold);
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* FEATURED COURSES (unchanged) */
+    .featured-courses {
+      padding: 90px 40px 100px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .featured-courses-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .featured-courses-header h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(36px, 5vw, 56px);
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .btn-short-courses {
+      background: var(--gold);
+      color: #000;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 11px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.15s;
+      flex-shrink: 0;
+    }
+
+    .btn-short-courses:hover {
+      background: var(--gold-dark);
+      transform: translateY(-1px);
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .course-card {
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+      cursor: pointer;
+    }
+
+    .course-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      border-color: rgba(245,168,0,0.2);
+    }
+
+    .course-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #1a1a1a;
+    }
+
+    .course-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .course-card:hover .course-thumb img {
+      transform: scale(1.05);
+    }
+
+    .course-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      /* background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%); */
+    }
+
+    .course-category-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0,0,0,0.7);
+      border: 1px solid #333;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+    }
+
+    .course-body {
+      padding: 18px 18px 20px;
+    }
+
+    .course-body h3 {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .course-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .course-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .course-meta-item svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+
+    /* ── RESPONSIVE: FEATURED COURSES ── */
+    @media (max-width: 860px) {
+      .featured-courses {
+        padding: 60px 24px 80px;
+      }
+      .courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .featured-courses {
+        padding: 48px 20px 60px;
+      }
+      .courses-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    /* ── MOBILE DRAWER OVERLAY ── */
+    .nav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 150;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .nav-overlay.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* ═══════════════════════════════
+       RESPONSIVE BREAKPOINTS
+    ═══════════════════════════════ */
+
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .hamburger { display: flex; }
+      .btn-enroll.desktop-only { display: none; }
+
+      .nav-links {
+        position: fixed;
+        top: 0; right: 0;
+        height: 100vh;
+        width: min(320px, 80vw);
+        background: #111;
+        border-left: 1px solid #2a2a2a;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 90px 32px 40px;
+        transform: translateX(100%);
+        transition: transform 0.35s cubic-bezier(.22,1,.36,1);
+        z-index: 180;
+        overflow-y: auto;
+      }
+      .nav-links.open { transform: translateX(0); }
+      .nav-links li { width: 100%; border-bottom: 1px solid #222; }
+      .nav-links a { display: block; padding: 18px 0; font-size: 16px; font-weight: 600; }
+      .nav-links .has-arrow::after { float: right; margin-top: 2px; }
+      .nav-links .mobile-enroll { display: block; margin-top: 32px; width: 100%; text-align: center; border: none; }
+      .nav-links .mobile-enroll a { display: block; background: var(--gold); color: #000; font-weight: 700; font-size: 15px; padding: 16px; border-radius: 50px; text-decoration: none; }
+    }
+
+    @media (max-width: 680px) {
+      .hero { padding: 60px 20px 80px; min-height: calc(100vh - 70px); }
+      .hero h1 { font-size: clamp(44px, 13vw, 70px); letter-spacing: -0.5px; line-height: 0.95; }
+      .badge { font-size: 12px; padding: 7px 18px; margin-bottom: 22px; }
+      .hero p { font-size: 15px; line-height: 1.65; margin-bottom: 36px; }
+      .btn-cta { font-size: 15px; padding: 16px 36px; }
+      .corner-decor { width: 120px; height: 120px; }
+      .corner-decor.tl { top: 16px; left: 16px; }
+      .corner-decor.br { bottom: 16px; right: 16px; }
+    }
+
+    @media (max-width: 400px) {
+      nav { padding: 0 16px; }
+      .logo-badge { font-size: 18px; }
+      .logo-right .sub { font-size: 8px; letter-spacing: 1px; }
+      .hero h1 { font-size: clamp(38px, 14vw, 56px); }
+      .btn-cta { width: 100%; text-align: center; }
+    }
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .why-card { flex: 0 0 calc((100% - 24px) / 2); }
+      .cards-grid, .courses-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .why-card { flex: 0 0 100%; }
+      .cards-grid, .courses-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="images/aptech-logo.png" alt="Aptech Logo">
+    </div>
+
+    <ul class="nav-links" id="navMenu">
+      <li><a href="#" class="dropdown-toggle">Programs</a>
+        <div class="dropdown-content">
+          <a href="#">Career Program</a>
+          <a href="#">Teen Program</a>
+        </div>
+      </li>
+      <li><a href="#">Short Courses</a></li>
+      <li><a href="#">Corporate</a></li>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Our Team</a></li>
+      <li><a href="#" class="enroll-btn">Enroll Now</a></li>
+    </ul>
+
+    <button class="menu-toggle" onclick="document.getElementById('navMenu').classList.toggle('active')">☰</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="badge">Best IT Institute in Nigeria</div>
+      <h1>Where Dreams Transform into Tech Realities</h1>
+      <p class="description">Choose from a variety of learning formats,<br class="mobile-br"> including in-person classes and online courses.</p>
+      <a href="#consultation" class="cta-btn">Get Free Consultation</a>
+    </div>
+  </section>
+
+  <img src="images/hero-new - Copy.png" alt="Hero image" class="hero-img">
+
+  <!-- CAREER PROGRAMMES -->
+  <section class="programmes-section" id="programs">
+    <div class="section-header"><h2>Career Programmes</h2></div>
+    <div class="cards-grid">
+      <div class="programme-card card-accp">
+        <div class="card-image"><img src="images/accp-image-v2.jpg" alt="ACCP"></div>
+        <div class="card-body"><h3 class="card-title">Aptech Certified Computer Professional (ACCP)</h3><div class="card-icon">🔴</div></div>
+      </div>
+      <div class="programme-card card-acns">
+        <div class="card-image"><img src="images/acns-image-2.jpg" alt="ACNS"></div>
+        <div class="card-body"><h3 class="card-title">Aptech Certified Network Specialist (ACNS)</h3><div class="card-icon">🌟</div></div>
+      </div>
+      <div class="programme-card card-amsp">
+        <div class="card-image"><img src="images/ams-image.jpg" alt="AMSP"></div>
+        <div class="card-body"><h3 class="card-title">Arena Multimedia Specialist Program (AMSP)</h3><div class="card-icon">💚</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY JOIN APTECH - CAROUSEL (Cards 1-6) -->
+  <section class="why-aptech">
+    <div class="why-aptech-inner">
+      <div class="why-aptech-header">
+        <h2>Why Join Aptech</h2>
+        <p>Join a diverse community of learners from around the world, expanding your network and perspectives.</p>
+      </div>
+
+      <div class="why-carousel-wrap">
+        <div class="why-carousel-track-outer">
+          <div class="why-carousel-track" id="whyTrack">
+            <!-- Card 1 -->
+            <div class="why-card">
+              <div class="why-card-icon">📚</div>
+              <h3>Flexible Learning</h3>
+              <p>All our programs and courses are delivered through blended learning with a collaborative cloud-based learning platform, allowing participants to catch up on missed sessions via recorded materials.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="why-card">
+              <div class="why-card-icon">🌍</div>
+              <h3>Global Community</h3>
+              <p>With 1,000+ centres worldwide, you will become a member of a global IT community. Participate in international competitions such as TechWiz, and network with like-minds from across the globe.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="why-card">
+              <div class="why-card-icon">💼</div>
+              <h3>Career Support</h3>
+              <p>Stay abreast of industry trends through our industry experts sessions, and enjoy benefits from our collaborations with global tech players and our efforts to secure local and international placements.</p>
+            </div>
+            <!-- Card 4 -->
+            <div class="why-card">
+              <div class="why-card-icon">🏆</div>
+              <h3>International Recognition</h3>
+              <p>Take advantage of our global recognition to receive internationally accepted certifications from leading global universities in the UK, UAE, Malaysia, and Canada.</p>
+            </div>
+            <!-- Card 5 -->
+            <div class="why-card">
+              <div class="why-card-icon">🖥️</div>
+              <h3>Well-equipped Classrooms</h3>
+              <p>Learn in a high-tech state-of-the-art environment in our well-fitted classrooms with interactive screens and well-stocked resource kits. All in a comfortable, air-conditioned environment.</p>
+            </div>
+            <!-- Card 6 -->
+            <div class="why-card">
+              <div class="why-card-icon">🎓</div>
+              <h3>Qualified Trainers</h3>
+              <p>Receive training from some of the best qualified trainers who are continually aligned with industry standards, supported by the latest techniques, and up-to-date certifications.</p>
+            </div>
+          </div>
+        </div>
+        <div class="why-dots" id="whyDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED COURSES -->
+    <section class="featured-courses">
+    <div class="featured-courses-header">
+      <h2>Featured Courses</h2>
+      <a href="#" class="btn-short-courses">Short Courses &rarr;</a>
+    </div>
+
+    <div class="courses-grid">
+
+      <div class="course-card">
+        <div class="course-thumb">
+          <img src="./images/seven.jpg" alt="Network Administration for Enterprise Solutions" loading="lazy"/>
+          <div class="course-thumb-overlay"></div>
+          <span class="course-category-badge">Ethical Hacking</span>
+        </div>
+        <div class="course-body">
+          <h3>Ethical Hacking</h3>
+          <div class="course-meta">
+            <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>40 Hours</span>
+            <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>3 Modules</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-thumb">
+          <img src="./images/AAA.jpg" alt="Designing Azure Infrastructure Solutions" loading="lazy"/>
+          <div class="course-thumb-overlay"></div>
+          <span class="course-category-badge">Cybersecurity</span>
+        </div>
+        <div class="course-body">
+          <h3>Cybersecurity Operations Fundamentals</h3>
+          <div class="course-meta">
+            <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>40 Hours</span>
+            <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>2 Modules</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-thumb">
+          <img src="./images/ccc.jpg" alt="Azure Administration" loading="lazy"/>
+          <div class="course-thumb-overlay"></div>
+          <span class="course-category-badge">Data Base</span>
+        </div>
+        <div class="course-body">
+          <h3>Large Data Management with MongoDB</h3>
+          <div class="course-meta">
+            <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>16 Hours</span>
+            <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>1 Module</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-thumb">
+          <img src="./images/DDD.jpg" alt="Network Administration" loading="lazy"/>
+          <div class="course-thumb-overlay"></div>
+          <span class="course-category-badge">R Programming</span>
+        </div>
+        <div class="course-body">
+          <h3>R Programming</h3>
+          <div class="course-meta">
+            <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>10 Hours</span>
+            <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>3 Modules</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-thumb">
+          <img src="./images/EEE.jpg" alt="Hardware and Networking" loading="lazy"/>
+          <div class="course-thumb-overlay"></div>
+          <span class="course-category-badge">Software</span>
+        </div>
+        <div class="course-body">
+          <h3>Software Project Management</h3>
+          <div class="course-meta">
+            <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>30 Hours</span>
+            <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>2 Modules</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-thumb">
+          <img src="./images/fff.jpg" alt="Foundation in Data Science" loading="lazy"/>
+          <div class="course-thumb-overlay"></div>
+          <span class="course-category-badge">Web Development with Python</span>
+        </div>
+        <div class="course-body">
+          <h3>Web Development with Python</h3>
+          <div class="course-meta">
+            <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>60 Hours</span>
+            <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>4 Modules</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-thumb">
+          <img src="./images/ggg.jpg" alt="Ethical Hacking" loading="lazy"/>
+          <div class="course-thumb-overlay"></div>
+          <span class="course-category-badge">Programming with Python</span>
+        </div>
+        <div class="course-body">
+          <h3>Programming with Python</h3>
+          <div class="course-meta">
+            <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>14 Hours</span>
+            <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>1 Module</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-thumb">
+          <img src="./images/hhh.jpg" alt="Cybersecurity Operations" loading="lazy"/>
+          <div class="course-thumb-overlay"></div>
+          <span class="course-category-badge">Web Development with PHP</span>
+        </div>
+        <div class="course-body">
+          <h3>Web Development with PHP</h3>
+          <div class="course-meta">
+            <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>45 Hours</span>
+            <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>3 Modules</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-thumb">
+          <img src="./images/gh.jpg" alt="Software Project Management" loading="lazy"/>
+          <div class="course-thumb-overlay"></div>
+          <span class="course-category-badge">Network Administration</span>
+        </div>
+        <div class="course-body">
+          <h3>Network Administration</h3>
+          <div class="course-meta">
+            <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>30 Hours</span>
+            <span class="course-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>2 Modules</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    // Mobile Menu
+    document.querySelector('.menu-toggle').addEventListener('click', () => {
+      document.getElementById('navMenu').classList.toggle('active');
+    });
+
+    // Why Join Aptech Carousel (Cards 1-6)
+    (function () {
+      const track = document.getElementById('whyTrack');
+      const dotsWrap = document.getElementById('whyDots');
+      const cards = Array.from(track.children);
+      let current = 0;
+      let autoTimer = null;
+
+      function visibleCount() {
+        if (window.innerWidth <= 560) return 1;
+        if (window.innerWidth <= 900) return 2;
+        return 3;
+      }
+
+      function totalSlides() {
+        return cards.length - visibleCount() + 1;
+      }
+
+      function buildDots() {
+        dotsWrap.innerHTML = '';
+        for (let i = 0; i < totalSlides(); i++) {
+          const btn = document.createElement('button');
+          btn.className = `why-dot ${i === current ? 'active' : ''}`;
+          btn.addEventListener('click', () => goTo(i));
+          dotsWrap.appendChild(btn);
+        }
+      }
+
+      function updateDots() {
+        Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('active', i === current));
+      }
+
+      function goTo(index) {
+        current = Math.max(0, Math.min(index, totalSlides() - 1));
+        const cardWidth = cards[0].getBoundingClientRect().width + 24;
+        track.style.transform = `translateX(-${current * cardWidth}px)`;
+        updateDots();
+      }
+
+      function next() {
+        goTo(current + 1 >= totalSlides() ? 0 : current + 1);
+      }
+
+      function startAuto() {
+        stopAuto();
+        autoTimer = setInterval(next, 3000);
+      }
+
+      function stopAuto() {
+        clearInterval(autoTimer);
+      }
+
+      function init() {
+        current = 0;
+        buildDots();
+        goTo(0);
+        startAuto();
+      }
+
+      init();
+      window.addEventListener('resize', init);
+
+      // Touch Support
+      let touchStartX = 0;
+      track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; stopAuto(); }, { passive: true });
+      track.addEventListener('touchend', e => {
+        const diff = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) diff > 0 ? next() : goTo(current - 1);
+        startAuto();
+      });
+
+      track.parentElement.addEventListener('mouseenter', stopAuto);
+      track.parentElement.addEventListener('mouseleave', startAuto);
+    })();
+  </script>
+</body>
+</html>
